@@ -1,0 +1,440 @@
+<!-- Ana Sayfa bölmesinin tasarımı -->
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="icon" type="image/ico" href="../web/assets/logo.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCORPIONS 7672 | ScorpAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff0000;
+            --primary-dark: #8b0000;
+            --accent: #ffcc00;
+            --bg-dark: #050508;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* --- Background Animation --- */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a0505 0%, #050508 100%);
+            z-index: -2;
+        }
+
+        .animated-shapes {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            background: linear-gradient(45deg, var(--primary), transparent);
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0); }
+            to { transform: translate(100px, 100px); }
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 8, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-area img { height: 40px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            text-transform: none; 
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            /* text-transform: uppercase; */
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0; transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+            opacity: 0; transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.8s;
+        }
+
+  .cta-btn {
+            padding: 15px 40px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(255,0,0,0.4);
+            transition: 0.3s;
+            opacity: 0; transform: translateY(30px);
+            animation: fadeInUp 1s forwards 1.1s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 0 40px rgba(255,0,0,0.6);
+        }
+
+        .cta-btn.dark:hover {
+  color: #fff;
+  background: linear-gradient(180deg, #140000, #000);
+  border-color: rgba(255, 0, 0, 0.6);
+
+  box-shadow:
+    inset 0 0 15px rgba(255, 0, 0, 0.25),
+    0 0 30px rgba(255, 0, 0, 0.6);
+
+  transform: translateY(-2px) scale(1.05);
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 14px;
+}
+
+.cta-btn.dark {
+  padding: 10px 26px;
+  background: linear-gradient(180deg, #0a0a0a, #000);
+  color: #ff2a2a;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+
+  border: 1px solid rgba(255, 0, 0, 0.25);
+  box-shadow:
+    inset 0 0 10px rgba(255, 0, 0, 0.08),
+    0 0 12px rgba(255, 0, 0, 0.25);
+
+  transition: all 0.3s ease;
+}
+
+.topbar .cta-btn.dark{
+  opacity: 1 !important;           
+  transform: none !important;      
+  animation: none !important;      
+
+  background: rgba(0,0,0,0.65);    
+  border: 1px solid rgba(255,0,0,0.45);
+  color: #ff3b3b;
+
+  box-shadow:
+    0 0 0 1px rgba(255,0,0,0.10),
+    0 8px 24px rgba(0,0,0,0.6),
+    0 0 18px rgba(255,0,0,0.35);
+}
+
+.topbar .cta-btn.dark:hover{
+  background: rgba(20,0,0,0.85);
+  border-color: rgba(255,0,0,0.75);
+  color: #fff;
+
+  box-shadow:
+    0 0 0 1px rgba(255,0,0,0.18),
+    0 10px 28px rgba(0,0,0,0.7),
+    0 0 34px rgba(255,0,0,0.65);
+
+  transform: translateY(-2px) scale(1.05) !important;
+}
+
+        /* --- Info Sections --- */
+        section {
+            padding: 100px 10%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1s all ease-out;
+        }
+
+        section.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .section-title span { color: var(--primary); }
+
+        /* --- Grid Cards --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .card h3 { margin-bottom: 15px; font-size: 1.5rem; }
+
+        /* --- Stats Section --- */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: rgba(255,0,0,0.05);
+            padding: 60px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,0,0,0.1);
+        }
+
+        .stat-item { text-align: center; }
+        .stat-num {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+        .stat-label { color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; }
+
+        /* --- Footer --- */
+        footer {
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            background: #000;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 20px; }
+            .nav-links { display: none; }
+        }
+
+        .fella {
+  text-transform: none; /* ÖNEMLİ */
+  font-weight: 900;
+  font-size: clamp(64px, 10vw, 160px);
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    <div class="animated-shapes">
+        <div class="shape" style="width: 400px; height: 400px; top: -100px; right: -100px;"></div>
+        <div class="shape" style="width: 300px; height: 300px; bottom: 100px; left: -50px; animation-delay: 2s;"></div>
+    </div>
+
+    <nav>
+        <div class="logo-area">
+            <img src="../web/assets/logo.png" alt="">
+            <span style="font-weight: 900; letter-spacing: 2px;">SCORPIONS 7672</span>
+        </div>
+        <ul class="nav-links">
+            <!-- <li><a href="#about">Biz Kimiz</a></li>
+            <li><a href="#tech">Teknoloji</a></li> -->
+            <li><a href="file:///C:/Users/mmuzu/Downloads/SCORP%20DUZENLENMI%CC%87S3/SCORPDUZENLENM%C4%B0S/SCORP/index.html" class="cta-btn dark">
+                Our Offıcıal Web Sıte</a></li>
+            <!-- <li><a href="#contact">İletişim</a></li> -->
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1 class="Fella">ScorpAI</h1>
+
+        <p>Born For Inovation Scorpions For Generations.</p>
+        <a href="index.html" class="cta-btn">Try Free Now</a>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">About <span>ScorpAI</span></h2>
+        <div class="features-grid">
+            <div class="card">
+                <i class="fas fa-robot"></i>
+                <h3>Engineering</h3>
+                <p>ScorpAI merges FRC engineering with artificial intelligence.
+From swerve drive systems to autonomous logic, robotics is no longer just built —
+it is analyzed, understood, and optimized.</div>
+            <div class="card">
+                <i class="fas fa-brain"></i>
+                <h3>Artificial Intelligence</h3>
+                <p>ScorpAI is not a chatbot — it is an intelligence engine.
+It connects FRC, engineering, and historical knowledge into a single system.
+It doesn’t just answer questions, it builds understanding.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-users"></i>
+                <h3>Community</h3>
+                <p>ScorpAI believes knowledge grows when it’s shared.
+It brings together curious minds around robotics, AI, and technology,
+creating a community that learns, thinks, and evolves together.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats">
+
+        <h2 class="section-title">Tech Data Of <span>ScorpAI</span></h2>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-num" data-val="9000">0</span>
+                <span class="stat-label">From TBA</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num" data-val="1">0</span>
+                <span class="stat-label">Units Working</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num" data-val="2500">0</span>
+                <span class="stat-label">From Our Database</span>
+            </div>
+        </div>
+    </section>
+
+
+
+    <footer>
+        <p>© 2026 FRC TEAM Scorpions 7672  | Official Web Site of ScorpAI.</p>
+        <div style="margin-top: 20px; font-size: 12px; color: #555;">
+            Designed by Scorpions Software Team
+        </div>
+    </footer>
+
+    <script>
+        // --- Scroll Reveal Animation ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- Counter Animation ---
+        let started = false;
+        const statsSection = document.querySelector('#stats');
+
+        const countUp = () => {
+            document.querySelectorAll('.stat-num').forEach(num => {
+                const target = +num.getAttribute('data-val');
+                const count = +num.innerText;
+                const speed = target / 100;
+
+                if (count < target) {
+                    num.innerText = Math.ceil(count + speed);
+                    setTimeout(countUp, 30);
+                } else {
+                    num.innerText = target + (target > 100 ? '+' : '');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', () => {
+            const pos = statsSection.getBoundingClientRect().top;
+            if (pos < window.innerHeight && !started) {
+                countUp();
+                started = true;
+            }
+        });
+
+        // --- Mouse Move Effect for Hero ---
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            document.querySelector('.hero h1').style.transform = `translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body>
+</html>
